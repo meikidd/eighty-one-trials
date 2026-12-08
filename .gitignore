@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# raw generated art and pipeline caches (regenerable, large)
+art-src/
+tools/specs/*.json
+tools/.uploads.json
+tools/.gen-log.jsonl
+__pycache__/
+*.pyc
+.venv/
+
+# test output
+test-results/
+playwright-report/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

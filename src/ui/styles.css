@@ -1,0 +1,371 @@
+:root {
+  --ink: #0e1116;
+  --paper: #efe4cc;
+  --cinnabar: #b8322a;
+  --gold: #d9a441;
+  --font-title: 'LXGW WenKai', 'STKaiti', 'KaiTi', 'Kaiti SC', serif;
+  --font-body: 'LXGW WenKai', 'Songti SC', 'Noto Serif SC', serif;
+  /* on the paper scrolls */
+  --ink-text: #2b2118;
+  --ink-gold: #8a5a12;
+  --ink-green: #2f7a55;
+  --ink-red: #b8322a;
+  /* paper-scroll parts (tools/cut_icons.py): the long scroll for bars and buttons, the square one for panels. Slices in
+     source px: the rollers, the cloud corners and the ink border stay, the plain paper between them stretches */
+  --scroll: url('./art/scroll.webp') 70 150 fill;
+  --scroll-square: url('./art/scroll-square.webp') 70 110 fill;
+  /* the small labels laid on the map (the call buttons' base and words, the hint over the spells): a warm, translucent
+     brown like old lacquered wood with a thin dull-gold rim, so they sit in the painting instead of punching black holes
+     in it (B of four in art-src/review/dark-ui.html, the user's pick, 2026-12-08) */
+  --lacquer: rgba(60, 42, 24, 0.62);
+  --lacquer-rim: inset 0 0 0 1px rgba(196, 158, 88, 0.45);
+  --lacquer-text: #f6ead0;
+  /* the square one without its side clouds, for panels taller than wide: only the plain roller and band between the
+     corners stretch, and the clouds (56 x 102 source px, 10 px in from each side) are set back on top, unstretched */
+  --scroll-tall: url('./art/scroll-tall.webp') 95 110 fill;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui > * { pointer-events: auto; }
+
+.title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  pointer-events: none;
+  text-align: center;
+  padding: 16px;
+}
+.title h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(3rem, 14vmin, 8rem);
+  letter-spacing: 0.15em;
+  color: var(--paper);
+  text-shadow: 0 0 24px rgba(217, 164, 65, 0.35);
+}
+.title p { margin: 0; font-size: clamp(1rem, 3.6vmin, 1.6rem); letter-spacing: 0.5em; color: var(--gold); }
+
+.fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; }
+
+/* ------------------------------------------------------------------ buttons */
+.btn {
+  font: inherit;
+  color: var(--ink-text);
+  background: none;
+  border: solid;
+  border-width: 7px 15px;
+  border-image: var(--scroll) / 7px 15px stretch;
+  padding: 4px 6px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.06) drop-shadow(0 0 4px rgba(217, 164, 65, 0.75)); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.small { border-width: 6px 13px; border-image-width: 6px 13px; padding: 1px 4px; font-size: 0.9rem; }
+/* the main button among several (and the chosen one of a set): the same scroll with its middle paper dyed cinnabar
+   (scroll-primary.webp, cut_icons.py), cream writing */
+.btn.primary, .btn.on { border-image-source: url('./art/scroll-primary.webp'); color: #fbeed2; font-weight: 700; text-shadow: 0 1px 1px rgba(60, 10, 6, 0.6); }
+
+/* ------------------------------------------------------------------ menu */
+/* level select: the title art (title.webp, cut_icons.py "menu") fills the window, darkened behind the name at the top
+   left and along the bottom. On windows wider than it it keeps most of its foot, where the row of levels sits under the
+   figures. The name and the row are sized by --ui, like the HUD. */
+.menu {
+  position: absolute; inset: 0; overflow: hidden;
+  background: url('./art/title.webp') center 80% / cover no-repeat, #141a24;
+}
+.menu::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(8, 10, 14, 0.8) 0%, rgba(8, 10, 14, 0.3) 30%, rgba(8, 10, 14, 0) 48%),
+    linear-gradient(180deg, rgba(8, 10, 14, 0) 70%, rgba(8, 10, 14, 0.75) 100%);
+}
+.menu-head, .menu-row { zoom: var(--ui, 1); }
+/* the name over one solid stroke of ink (title-stroke.webp, its dry tail running on past the seal), the subtitle as a
+   cinnabar seal pressed near the stroke's tail, tilted a little as if stamped by hand. The name (龙藏体) and the seal's
+   characters (志莽行书) are pictures (title-name.webp, title-seal.webp, cut_icons.py "menu"). */
+.menu-head {
+  position: absolute; left: 56px; top: max(40px, env(safe-area-inset-top)); isolation: isolate;
+  display: flex; align-items: flex-end; gap: 14px; padding: 18px 22px 18px 30px;
+}
+.menu-head .stroke {
+  position: absolute; z-index: -1; left: -34px; right: -70px; top: -10px; bottom: -12px;
+  background: url('./art/title-stroke.webp') center / 100% 100% no-repeat;
+}
+.menu-head h1 { margin: 0; line-height: 0; }
+.menu-head .name {
+  display: block; height: 84px; width: auto;
+  filter: drop-shadow(0 0 14px rgba(217, 164, 65, 0.35)) drop-shadow(0 2px 3px #000);
+}
+/* the seal: its four characters already laid out right column first (西游, then 塔防), each centred in its quarter */
+.seal {
+  flex: none; margin: 0 0 6px; width: 60px; height: 60px; padding: 6px; border-radius: 5px;
+  background: url('./art/title-seal.webp') center / contain no-repeat content-box, #b3302a;
+  box-shadow: inset 0 0 0 3px #b3302a, inset 0 0 0 4.5px rgba(251, 238, 210, 0.85), 0 2px 6px rgba(0, 0, 0, 0.45);
+  transform: rotate(-4deg);
+}
+/* the three levels and the difficulty, one row along the bottom */
+.menu-row {
+  position: absolute; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex; justify-content: center; align-items: center; gap: 18px; padding: 0 12px;
+}
+/* a level: a small tall-scroll panel (the frame at the build menu's proportions), its map on the left, words on the right */
+.level {
+  flex: none; width: 280px; display: flex; align-items: center; gap: 12px; padding: 0; text-align: left;
+  font: inherit; color: var(--ink-text); background: none; cursor: pointer;
+  border: solid; border-width: 18px 22px; border-image: var(--scroll-tall) / 18px 22px stretch;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+.level:hover, .level:focus-visible {
+  outline: none; filter: drop-shadow(0 0 10px rgba(217, 164, 65, 0.85)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+.level .thumb {
+  flex: none; width: 104px; height: 68px; border-radius: 3px; background: center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.5);
+}
+.level.baigu .thumb { background-image: url('./art/thumb-baigu.webp'); }
+.level.huoyan .thumb { background-image: url('./art/thumb-huoyan.webp'); }
+.level.pansi .thumb { background-image: url('./art/thumb-pansi.webp'); }
+.level .words { display: flex; flex-direction: column; }
+.level .num { font-size: 13px; color: var(--ink-gold); letter-spacing: 0.2em; }
+.level b { font-family: var(--font-title); font-size: 24px; letter-spacing: 0.2em; line-height: 1.2; }
+.level .sub { font-size: 13px; opacity: 0.75; }
+.diffs { flex: none; margin-left: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.diffs > span { color: var(--gold); letter-spacing: 0.4em; font-size: 15px; text-shadow: 0 1px 3px #000; }
+.diffs > div { display: flex; gap: 6px; }
+/* a phone on its side: the name smaller, the levels narrower */
+@media (max-height: 520px) {
+  .menu-head { zoom: calc(var(--ui, 1) * 0.68); left: 64px; top: max(20px, env(safe-area-inset-top)); }
+  .menu-row { bottom: max(12px, env(safe-area-inset-bottom)); gap: 14px; }
+  .level { width: 218px; gap: 10px; border-width: 14px 20px; border-image-width: 14px 20px; }
+  .level .thumb { width: 64px; height: 44px; }
+  .level b { font-size: 22px; }
+}
+/* upright: the art on the master and the lantern, the name smaller, the levels stacked */
+@media (orientation: portrait) {
+  .menu { background-position: 62% 80%; }
+  .menu-head { zoom: calc(var(--ui, 1) * 0.64); left: 63px; }
+  .menu-row { flex-direction: column; gap: 8px; }
+  .diffs { margin: 4px 0 0; }
+}
+
+/* ------------------------------------------------------------------ hud */
+#ui > .hud { position: absolute; inset: 0; pointer-events: none; }
+/* the HUD's size follows the window (--ui, set by the HUD: 1 at 1280 x 720); the popup scales by transform instead,
+   since it is placed by one in screen px */
+.topbar, .bottombar, .boss, .banner, .hint, .rotate-hint, .result-box { zoom: var(--ui, 1); }
+.hud button { pointer-events: auto; }
+.topbar {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 8px; flex-wrap: wrap;
+}
+.stats {
+  display: flex; gap: 14px; font-size: 1.05rem; color: var(--ink-text);
+  border: solid; border-width: 8px 17px; border-image: var(--scroll) / 8px 17px stretch; padding: 1px 4px;
+}
+.stat.zen::before, .stat.gold::before {
+  content: ''; display: inline-block; width: 22px; height: 22px; margin-right: 4px; vertical-align: -5px; background: center / contain no-repeat;
+}
+.stat.zen::before { background-image: url('./art/zen.webp'); }
+.stat.gold::before { background-image: url('./art/gold.webp'); }
+.stat.zen.low { color: var(--ink-red); }
+.stat.gold { color: var(--ink-gold); }
+.controls { display: flex; gap: 6px; }
+/* sound, left of 暂停: an ink speaker (waves while on, a cinnabar cross while muted) and a short volume slider on one
+   small scroll. The slider is a thin ink line, gold up to the knob (--v, 0 to 1, set by the HUD); the knob a small
+   lozenge of gilt bronze set on its corner with a cinnabar dot at its heart, like the fittings on old bronzes (picked
+   by the user from five, 2026-12-08); faded while muted */
+.sound {
+  display: flex; align-items: center; gap: 6px; color: var(--ink-text); font-size: 0.9rem; pointer-events: auto;
+  border: solid; border-width: 6px 13px; border-image: var(--scroll) / 6px 13px stretch; padding: 1px 4px;
+}
+.sound .mute { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: flex; }
+.sound .mute:hover { filter: drop-shadow(0 0 3px rgba(217, 164, 65, 0.95)); }
+.sound .ico { width: 1.35em; height: 1.35em; display: block; }
+.sound .ico .x, .sound.muted .ico .w { display: none; }
+.sound.muted .ico .x { display: inline; }
+.sound .vol {
+  -webkit-appearance: none; appearance: none; width: 72px; height: 16px; margin: 0; background: none; cursor: pointer;
+}
+.sound .vol::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--ink-gold) calc(var(--v, 1) * 100%), rgba(43, 33, 24, 0.28) calc(var(--v, 1) * 100%));
+}
+.sound .vol::-moz-range-track { height: 3px; border-radius: 2px; background: rgba(43, 33, 24, 0.28); }
+.sound .vol::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--ink-gold); }
+.sound .vol::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 9px; height: 9px; margin-top: -3px; border-radius: 1.5px; transform: rotate(45deg);
+  background: radial-gradient(circle, #b3302a 0 1.6px, transparent 2.1px), linear-gradient(135deg, #fbe3a0, #d9a441 45%, #8a5a12);
+  box-shadow: 0 0 0 1px #6b4512, 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.sound .vol::-moz-range-thumb {
+  width: 9px; height: 9px; border: 0; border-radius: 1.5px; transform: rotate(45deg);
+  background: radial-gradient(circle, #b3302a 0 1.6px, transparent 2.1px), linear-gradient(135deg, #fbe3a0, #d9a441 45%, #8a5a12);
+  box-shadow: 0 0 0 1px #6b4512, 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.sound.muted .vol { opacity: 0.4; }
+.bottombar {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end;
+  gap: 10px; padding: 8px 10px max(10px, env(safe-area-inset-bottom)); flex-wrap: wrap-reverse;
+}
+.spells { display: flex; gap: 8px; }
+.btn.spell {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 74px; padding: 0 0 2px;
+  border-width: 12px 19px; border-image: var(--scroll-square) / 12px 19px stretch;
+}
+.btn.spell .icon { position: relative; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; background: center / contain no-repeat; }
+.btn.spell .key { opacity: 0.8; }
+.btn.spell .name { font-size: 0.85rem; line-height: 1.1; }
+.btn.spell .cd { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); transform-origin: bottom; transform: scaleY(0); pointer-events: none; }
+.btn.spell.armed { filter: drop-shadow(0 0 3px #9fe6ff) drop-shadow(0 0 3px #9fe6ff); }
+/* the call-wave buttons at the entrances: the HUD moves each onto its spot and scales it by --ui. The banner (60 px box)
+   stands on a dark round base --ring wider all round; between waves the time left before the wave comes on its own
+   (--left, 1 to 0) runs down on the base's rim, wider then: a cast cloud-scroll bronze ring (timer.webp, cut_icons.py),
+   lit for the time left and dimmed for the time gone */
+.calls { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.call-spot {
+  position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; padding: 0; border: 0; background: none;
+  font: inherit; color: var(--paper); cursor: pointer; transform-origin: 50% 50%; --ring: 14px;
+}
+.call-spot.first { --ring: 8px; }
+.call-spot > i { position: absolute; pointer-events: none; }
+.call-base {
+  inset: calc(-1 * var(--ring)); border-radius: 50%; background: radial-gradient(circle, rgba(72, 50, 28, 0.32), rgba(58, 39, 21, 0.66));
+  box-shadow: var(--lacquer-rim);
+}
+.call-ring, .call-lit { inset: calc(-1 * var(--ring)); background: url('./art/timer.webp') center / 100% 100% no-repeat; }
+.call-ring { filter: brightness(0.36) saturate(0.5); }
+.call-lit {
+  -webkit-mask: conic-gradient(#000 calc(var(--left, 1) * 1turn), transparent 0);
+  mask: conic-gradient(#000 calc(var(--left, 1) * 1turn), transparent 0);
+}
+.call-icon {
+  inset: 0; background: url('./art/call.webp') center / contain no-repeat; /* padded round its weight: see cut_icons.py */ transition: transform 0.15s, filter 0.15s;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+}
+.call-spot:hover .call-icon { transform: scale(1.08); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)) brightness(1.2); }
+/* before the first wave: no countdown; the base glows and a ripple goes out */
+.call-spot.first .call-ring, .call-spot.first .call-lit { display: none; }
+.call-spot.first .call-base { animation: call-glow 1.4s ease-in-out infinite; }
+.call-spot.first::after {
+  content: ''; position: absolute; inset: calc(-1 * var(--ring)); border-radius: 50%; border: 3px solid #f2c45a; pointer-events: none;
+  animation: call-ripple 1.4s ease-out infinite;
+}
+@keyframes call-glow {
+  0%, 100% { box-shadow: var(--lacquer-rim), 0 0 0 0 rgba(242, 196, 90, 0); }
+  45% { box-shadow: var(--lacquer-rim), 0 0 14px 4px rgba(242, 196, 90, 0.8); }
+}
+@keyframes call-ripple {
+  0%, 38% { transform: scale(1); opacity: 0; }
+  42% { opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.call-label {
+  position: absolute; top: calc(100% + var(--ring) + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.85rem;
+  line-height: 1.2; padding: 3px 9px; border-radius: 6px; background: var(--lacquer); box-shadow: var(--lacquer-rim); color: var(--lacquer-text);
+}
+.call-label b { font-weight: 600; }
+.call-label .bonus { color: var(--gold); margin-left: 5px; }
+.call-label .left { margin-left: 5px; opacity: 0.85; }
+.call-label span:empty { display: none; }
+/* top: set by the HUD, just under the top bar (which wraps onto two rows on a narrow screen) */
+.boss { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); width: min(460px, 76vw); display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.boss-face { width: 60px; height: 60px; flex: none; border-radius: 50%; background: center / contain no-repeat; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6)); }
+.boss-info { flex: 1; text-align: center; }
+/* the boss's health bar: a dark track in a thin dark-gold rim. The fill (--hp, 1 to 0) is the blood-red strip with dark
+   veins cut from a painted bar (boss-fill.webp, cut_icons.py), lit brighter on top and darker below, with a bright edge
+   where it ends; behind it a pale gold trail (the HUD's --hp for it lags) shows the health just lost */
+.boss-track {
+  position: relative; height: 12px; margin-top: 3px; border-radius: 4px; overflow: hidden;
+  background: rgba(14, 10, 10, 0.85); border: 1px solid rgba(196, 158, 88, 0.92); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+.boss-fill, .boss-trail { position: absolute; left: 1px; top: 1px; bottom: 1px; width: calc((100% - 2px) * var(--hp, 1)); border-radius: 3px; }
+.boss-trail { background: linear-gradient(180deg, #fff4d6, #f0b260); }
+.boss-fill {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.4)),
+    url('./art/boss-fill.webp') left center / auto 100% repeat-x;
+  border-right: 1px solid rgba(255, 240, 210, 0.8);
+}
+.banner {
+  position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-title);
+  font-size: clamp(1.4rem, 5vmin, 2.4rem); letter-spacing: 0.2em; opacity: 0; transition: opacity 0.4s; text-shadow: 0 2px 10px #000;
+}
+.banner.show { opacity: 1; }
+.hint {
+  /* bottom: set by the HUD, just above the bottom bar */
+  position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px;
+  background: var(--lacquer); box-shadow: var(--lacquer-rim); color: var(--lacquer-text); font-size: 0.9rem; max-width: calc(100vw - 24px);
+  text-align: center;
+}
+.popup {
+  --k: 0.2; position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 4px; min-width: 200px; padding: 2px 0;
+  transform-origin: 0 0;
+  color: var(--ink-text); pointer-events: auto;
+}
+/* tall scroll panels: the frame at --k of its source size, and its side clouds set back halfway down */
+.popup, .result-box {
+  border: solid; border-width: calc(95px * var(--k)) calc(110px * var(--k));
+  border-image: var(--scroll-tall) / calc(95px * var(--k)) calc(110px * var(--k)) stretch;
+}
+.popup::before, .popup::after, .result-box::before, .result-box::after {
+  content: ''; position: absolute; top: 50%; width: calc(56px * var(--k)); height: calc(102px * var(--k));
+  transform: translateY(-50%); background: center / 100% 100% no-repeat; pointer-events: none;
+}
+.popup::before, .result-box::before { left: calc(-100px * var(--k)); background-image: url('./art/cloud-l.webp'); }
+.popup::after, .result-box::after { right: calc(-100px * var(--k)); background-image: url('./art/cloud-r.webp'); }
+.popup .head { font-size: 1.05rem; padding: 0 4px; }
+.popup .stats-line { font-size: 0.78rem; opacity: 0.75; padding: 0 4px; }
+.popup .stats-line.next { color: var(--ink-green); opacity: 1; }
+.opt {
+  font: inherit; color: var(--ink-text); display: flex; align-items: center; gap: 8px; padding: 5px 6px; cursor: pointer;
+  border-radius: 6px; border: 1px solid transparent; background: rgba(120, 85, 40, 0.1); text-align: left;
+}
+.opt:hover:not(:disabled) { border-color: #a8742a; background: rgba(217, 164, 65, 0.18); }
+.opt:disabled { opacity: 0.4; cursor: default; }
+.opt b { flex: 1; font-weight: 600; }
+.opt .price { color: var(--ink-gold); }
+.opt .key { font-size: 0.7rem; opacity: 0.5; min-width: 1em; text-align: right; }
+.opt .icon { width: 36px; height: 36px; flex: none; border-radius: 50%; background: center / contain no-repeat; }
+.opt.sell .price { color: var(--ink-green); }
+.labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tlabel { position: absolute; left: 0; top: 0; font-family: var(--font-title); font-weight: 700; font-size: 18px; line-height: 1; }
+.result { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8, 9, 12, 0.6); pointer-events: auto; }
+.result-box {
+  --k: 0.345; position: relative; text-align: center; padding: 6px 4px; color: var(--ink-text);
+}
+.result h2 { font-family: var(--font-title); font-size: 2rem; margin: 0 0 8px; letter-spacing: 0.1em; }
+.result h2.won { color: var(--ink-gold); }
+.result h2.lost { color: var(--ink-red); }
+.result h2.pause { color: var(--ink-gold); }
+.result .row { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+@media (max-width: 600px) {
+  .stats { gap: 10px; font-size: 0.95rem; }
+  .btn.spell { min-width: 64px; font-size: 0.85rem; }
+  .btn.spell .icon { width: 44px; height: 44px; }
+  .popup { min-width: 180px; font-size: 0.9rem; }
+}
+.rotate-hint { display: none; position: absolute; top: 96px; left: 12px; right: 12px; text-align: center; font-size: 0.85rem; opacity: 0.65; }
+@media (orientation: portrait) { .rotate-hint { display: block; } }

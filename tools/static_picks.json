@@ -1,0 +1,130 @@
+{
+ "pad_width": 2.3,
+ "pads": {
+  "baigu": "pad-baigu_a",
+  "huoyan": "pad-huoyan_a",
+  "pansi": "pad-pansi_b"
+ },
+ "aim_size": 512,
+ "aims": {
+  "ganlu": "aim-lotus_c",
+  "clones": "aim-clones_b",
+  "freeze": "aim-freeze_b"
+ },
+ "ring_sizes": {
+  "range": 512,
+  "select": 256
+ },
+ "rings": {
+  "range": "ring-range_c",
+  "select": "ring-select_a"
+ },
+ "mark_sizes": {
+  "disguise": 160,
+  "water": 384,
+  "chant": 384
+ },
+ "mark_tints": {
+  "chant": [235, 170, 60, 0.7]
+ },
+ "marks": {
+  "disguise": "tell-disguise_c",
+  "water": "slow-water_d",
+  "chant": "slow-chant_a"
+ },
+ "vent_width": 2.2,
+ "vent_fade": [
+  0.36,
+  0.88
+ ],
+ "vent_wobble": 0.14,
+ "vent_char": 0.45,
+ "vents": {
+  "huoyan": "vent_c"
+ },
+ "posts": [
+  "post-1_a",
+  "post-2_a",
+  "camp-banner_a"
+ ],
+ "post_heights": [
+  1.6,
+  1.85,
+  2.1
+ ],
+ "post_wave": {
+  "frames": 12,
+  "fps": 12,
+  "amp": 0.07,
+  "wave": 0.7,
+  "shade": 0.18
+ },
+ "icon_size": 160,
+ "icons": {
+  "spell": {
+   "sheet": "icons-spells_a",
+   "order": [
+    "ganlu",
+    "clones",
+    "freeze",
+    "fan",
+    "chant"
+   ],
+   "redrawn": {
+    "ganlu": "icon-dew2_a"
+   },
+   "rim": "clones",
+   "rim_inner": 0.85
+  },
+  "tower": {
+   "sheet": "icons-towers_a",
+   "order": [
+    "wukong",
+    "bajie",
+    "shaseng",
+    "dragon"
+   ],
+   "redrawn": {
+    "shaseng": "icon-shaseng_a"
+   },
+   "rim": "spell:clones",
+   "rim_inner": 0.85
+  },
+  "boss": {
+   "files": {
+    "baigu1": "boss-baigu1_a",
+    "baigu2": "boss-baigu2_a",
+    "baigu3": "boss-baigu3_a",
+    "baiguTrue": "boss-baigu_a",
+    "ironFan": "boss-ironFan_a",
+    "bull": "boss-bull_a",
+    "whiteBull": "boss-whiteBull_a",
+    "centipede": "boss-centipede_a"
+   },
+   "rim": "baiguTrue",
+   "rim_inner": 0.87
+  }
+ },
+ "ui": {
+  "sheet": "ui_a",
+  "stat_sheet": "ui-stat_b",
+  "stat_size": 64,
+  "call": "call-banner_b",
+  "call_size": 192,
+  "timer": "timer_b",
+  "timer_size": 256,
+  "timer_band": 0.55,
+  "boss_fill": "bossbar_d",
+  "boss_fill_zoom": 1.7,
+  "boss_fill_height": 40,
+  "primary_paper": [
+   190,
+   56,
+   44
+  ]
+ },
+  "menu": {"art": "concept/09-title.png", "art_width": 1920, "thumbs": ["baigu", "huoyan", "pansi"], "thumb_size": [312, 204],
+    "name": {"font": "art-src/fonts/longcang/LongCang-Regular.ttf", "text": "八十一难", "px": 320, "spacing": 0.12, "colour": [245, 234, 208]},
+    "seal": {"font": "art-src/fonts/zhimangxing/ZhiMangXing-Regular.ttf", "text": "西游塔防", "size": 192, "fill": 0.84, "colour": [251, 238, 210]},
+    "stroke": {"from": "brush_a", "threshold": 140, "min_area": 4000, "smooth": 3, "width": 1600, "colour": [14, 15, 20], "colour_bottom": [6, 7, 10]}}
+}

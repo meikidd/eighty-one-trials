@@ -1,0 +1,41 @@
+{
+ "baigu": {
+  "image": "assets/maps/baigu.webp",
+  "seat": [
+   27.5,
+   19.4
+  ],
+  "extent": [
+   -5.55,
+   -3.0,
+   41.55,
+   29.0
+  ]
+ },
+ "huoyan": {
+  "image": "assets/maps/huoyan.webp",
+  "seat": [
+   31.0,
+   13.9
+  ],
+  "extent": [
+   -5.55,
+   -3.0,
+   41.55,
+   29.0
+  ]
+ },
+ "pansi": {
+  "image": "assets/maps/pansi.webp",
+  "seat": [
+   18.0,
+   20.7
+  ],
+  "extent": [
+   -5.55,
+   -3.0,
+   41.55,
+   29.0
+  ]
+ }
+}

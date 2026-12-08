@@ -1,0 +1,300 @@
+{
+ "rate": 44100,
+ "sounds": {
+  "bgm": {
+   "group": "music",
+   "loop": true,
+   "samples": 6468147
+  },
+  "wukong-swing": {
+   "group": "towers",
+   "loop": false,
+   "samples": 26460
+  },
+  "wukong-hit": {
+   "group": "towers",
+   "loop": false,
+   "samples": 31823
+  },
+  "bajie-rake": {
+   "group": "towers",
+   "loop": false,
+   "samples": 32458
+  },
+  "soldier-clash": {
+   "group": "towers",
+   "loop": false,
+   "samples": 26460
+  },
+  "soldier-fall": {
+   "group": "towers",
+   "loop": false,
+   "samples": 34483
+  },
+  "bajie-fall": {
+   "group": "towers",
+   "loop": false,
+   "samples": 44738
+  },
+  "shaseng-throw": {
+   "group": "towers",
+   "loop": false,
+   "samples": 29276
+  },
+  "shaseng-boom": {
+   "group": "towers",
+   "loop": false,
+   "samples": 44100
+  },
+  "shaseng-sand": {
+   "group": "towers",
+   "loop": false,
+   "samples": 62617
+  },
+  "dragon-roar": {
+   "group": "towers",
+   "loop": false,
+   "samples": 73149
+  },
+  "dragon-jet": {
+   "group": "towers",
+   "loop": false,
+   "samples": 33522
+  },
+  "water-hit": {
+   "group": "towers",
+   "loop": false,
+   "samples": 26460
+  },
+  "reveal": {
+   "group": "towers",
+   "loop": false,
+   "samples": 36767
+  },
+  "die-bone": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 31894
+  },
+  "die-smoke": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 35873
+  },
+  "die-ember": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 36838
+  },
+  "die-bug": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 25391
+  },
+  "miss": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 19501
+  },
+  "wolf-howl": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 109368
+  },
+  "crow-caw": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 41635
+  },
+  "leak": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 52920
+  },
+  "vent": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 69037
+  },
+  "vent-out": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 35966
+  },
+  "pot-throw": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 26460
+  },
+  "pot-smash": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 38808
+  },
+  "web": {
+   "group": "enemies",
+   "loop": false,
+   "samples": 44100
+  },
+  "boss-enter": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 132300
+  },
+  "boss-step": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 34706
+  },
+  "baigu-shift": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 66747
+  },
+  "baigu-flee": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 59976
+  },
+  "summon": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 62707
+  },
+  "bull-shift": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 104403
+  },
+  "bull-charge": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 42206
+  },
+  "ironfan-gust": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 57771
+  },
+  "goldlight": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 63130
+  },
+  "boss-die": {
+   "group": "bosses",
+   "loop": false,
+   "samples": 104879
+  },
+  "ganlu": {
+   "group": "spells",
+   "loop": false,
+   "samples": 74196
+  },
+  "clones": {
+   "group": "spells",
+   "loop": false,
+   "samples": 54220
+  },
+  "freeze": {
+   "group": "spells",
+   "loop": false,
+   "samples": 53934
+  },
+  "fan": {
+   "group": "spells",
+   "loop": false,
+   "samples": 66863
+  },
+  "chant": {
+   "group": "spells",
+   "loop": false,
+   "samples": 132300
+  },
+  "spell-ready": {
+   "group": "spells",
+   "loop": false,
+   "samples": 29999
+  },
+  "coin": {
+   "group": "economy",
+   "loop": false,
+   "samples": 20551
+  },
+  "build": {
+   "group": "economy",
+   "loop": false,
+   "samples": 34722
+  },
+  "upgrade": {
+   "group": "economy",
+   "loop": false,
+   "samples": 50679
+  },
+  "sell": {
+   "group": "economy",
+   "loop": false,
+   "samples": 30929
+  },
+  "wave-gong": {
+   "group": "economy",
+   "loop": false,
+   "samples": 87306
+  },
+  "call-early": {
+   "group": "economy",
+   "loop": false,
+   "samples": 44100
+  },
+  "ui-click": {
+   "group": "ui",
+   "loop": false,
+   "samples": 12841
+  },
+  "ui-open": {
+   "group": "ui",
+   "loop": false,
+   "samples": 25730
+  },
+  "ui-close": {
+   "group": "ui",
+   "loop": false,
+   "samples": 22616
+  },
+  "ui-deny": {
+   "group": "ui",
+   "loop": false,
+   "samples": 20218
+  },
+  "win": {
+   "group": "ending",
+   "loop": false,
+   "samples": 196286
+  },
+  "lose": {
+   "group": "ending",
+   "loop": false,
+   "samples": 166231
+  },
+  "amb-title": {
+   "group": "ambience",
+   "loop": true,
+   "samples": 661500
+  },
+  "amb-baigu": {
+   "group": "ambience",
+   "loop": true,
+   "samples": 882000
+  },
+  "amb-huoyan": {
+   "group": "ambience",
+   "loop": true,
+   "samples": 882000
+  },
+  "amb-pansi": {
+   "group": "ambience",
+   "loop": true,
+   "samples": 882000
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+  "_doc": "Which candidate of each sprite animation goes into the game (tools/pack.py). heights: on-screen height in metres of each character's reference pose (its first listed animation). fps per action. mirror: animations to flip horizontally (art faces right). hit: frame (0-based) of a tower attack in which the blow lands, by character prefix. fps_anim: per-animation fps overrides. hit_anim: per-animation hit frame, over \"hit\" (animations cut from videos have their own timing).",
+  "fps": {
+    "idle": 8,
+    "attack": 14,
+    "walk": 10,
+    "die": 12,
+    "play": 14,
+    "meditate": 6,
+    "startled": 10
+  },
+  "heights": {
+    "wukong-1": 1.75,
+    "skeleton": 1.3,
+    "wukong-2": 1.68,
+    "wukong-3": 2.23,
+    "shaseng-1": 1.9,
+    "shaseng-2": 1.87,
+    "shaseng-3": 2.14,
+    "dragon-1": 1.6,
+    "dragon-2": 1.9,
+    "dragon-3": 1.9,
+    "bajie-1": 1.8,
+    "bajie-2": 1.9,
+    "bajie-3": 2.0,
+    "soldier": 1.45,
+    "clone": 0.95,
+    "tang": 2.7,
+    "wolf": 1.0,
+    "corpse": 1.9,
+    "bonecrow": 0.9,
+    "disguised": 1.5,
+    "baigu1": 1.6,
+    "baigu2": 1.5,
+    "baigu3": 1.6,
+    "baiguTrue": 2.4,
+    "lavaImp": 1.2,
+    "fox": 1.3,
+    "oxBrute": 2.0,
+    "firecrow": 0.9,
+    "potThrower": 1.4,
+    "ironFan": 1.9,
+    "bull": 2.6,
+    "whiteBull": 2.4,
+    "acolyte": 1.3,
+    "spiderling": 0.55,
+    "bug-bee": 0.8,
+    "bug-dragonfly": 0.8,
+    "bug-beetle": 0.8,
+    "beetle": 1.6,
+    "sister": 1.8,
+    "centipede": 2.8,
+    "fx-boom": 2.0,
+    "fx-sand": 1.6,
+    "fx-splash": 1.4,
+    "fx-spark": 1.0,
+    "fx-coin": 0.5,
+    "fx-ganlu": 2.6,
+    "fx-smoke": 1.2,
+    "fx-freeze": 2.6,
+    "fx-wind": 3.0,
+    "fx-web": 1.8,
+    "fx-goldlight": 3.0,
+    "fx-fire": 1.4,
+    "fx-vent": 1.6,
+    "fx-waterjet": 1.2,
+    "fx-chant": 4.0,
+    "fx-vase": 3.0,
+    "fx-lotus": 3.0,
+    "fx-fan": 6.0,
+    "fx-twister": 5.0,
+    "fx-slash": 4.0
+  },
+  "picks": {
+    "wukong-1-idle": "a",
+    "skeleton-walk": "a",
+    "skeleton-die": "a",
+    "wukong-2-attack": "v",
+    "wukong-3-attack": "v",
+    "wukong-1-attack": "v",
+    "wukong-1-attack-back": "v",
+    "wukong-2-attack-back": "v",
+    "wukong-3-attack-back": "v",
+    "fx-eagle-play": "skip",
+    "fx-needle-play": "skip",
+    "dragon-1-attack": "v",
+    "dragon-1-attack-back": "v",
+    "dragon-2-attack": "v",
+    "dragon-2-attack-back": "v",
+    "dragon-3-attack": "v",
+    "dragon-3-attack-back": "v",
+    "wukong-3-idle": "v",
+    "fx-fan-play": "b",
+    "fx-twister-play": "a",
+    "soldier-walk": "e",
+    "soldier-attack": "e",
+    "soldier-die": "e",
+    "fx-slash-play": "c"
+  },
+  "mirror": [],
+  "hit": {
+    "wukong-": 4,
+    "shaseng-": 5,
+    "dragon-": 4
+  },
+  "fps_anim": {
+    "fx-ganlu-play": 6,
+    "fx-freeze-play": 10
+  },
+  "hit_anim": {"wukong-2-attack": 6, "wukong-3-attack": 8, "wukong-1-attack": 8, "wukong-1-attack-back": 8, "wukong-2-attack-back": 8, "wukong-3-attack-back": 8, "dragon-1-attack": 6, "dragon-1-attack-back": 7, "dragon-2-attack": 7, "dragon-2-attack-back": 5, "dragon-3-attack": 8, "dragon-3-attack-back": 8, "bajie-1-attack": 5, "bajie-2-attack": 5, "bajie-3-attack": 3, "soldier-attack": 3, "clone-attack": 5},
+  "mouth": {
+    "dragon-1-attack": [
+      738,
+      236
+    ],
+    "dragon-1-attack-back": [
+      610,
+      62
+    ],
+    "dragon-2-attack": [
+      695,
+      318
+    ],
+    "dragon-2-attack-back": [
+      506,
+      62
+    ],
+    "dragon-3-attack": [
+      578,
+      402
+    ],
+    "dragon-3-attack-back": [
+      672,
+      110
+    ]
+  }
+}
