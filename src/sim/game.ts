@@ -153,6 +153,10 @@ export type GameEvent =
 export type Result = 'playing' | 'won' | 'lost';
 
 const SOLDIER_REACH = 0.6;
+/** A soldier walking up to its target or home has arrived within this much of the spot. Its last step is meant to land
+ *  exactly on reach, but rounding can leave it a hair outside, from where each further step is too small to move it at
+ *  all: it then stood still for good without ever striking (or, at home, healing). Found in playtest, 2026-12-08. */
+const ARRIVE_SLACK = 1e-6;
 const HOLD_REACH = 0.8;
 
 export class Game {
@@ -729,7 +733,7 @@ export class Game {
     const dy = goY - s.y;
     const d = Math.hypot(dx, dy);
     const reach = target ? SOLDIER_REACH : 0.05;
-    if (d > reach) {
+    if (d > reach + ARRIVE_SLACK) {
       const step = Math.min(d - reach, BAJIE.speed * DT);
       s.x += (dx / d) * step;
       s.y += (dy / d) * step;
